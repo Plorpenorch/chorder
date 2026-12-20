@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chorder — install, guide and updates</title>
+<meta name="description" content="Chorder turns the Freenove ESP32-S3 4-inch display into a MIDI chord-prediction machine. Install it from the browser, update it from the SD card, and learn every feature.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F2EB;--ink:#141413;--dim:#6B675E;--rule:#141413;--soft:#D8D3C7;--red:#D9381E;--onred:#F5F2EB;--panel:#FBFAF6}
+@media (prefers-color-scheme:dark){:root{--paper:#121210;--ink:#ECE8DF;--dim:#9A958A;--rule:#ECE8DF;--soft:#34322E;--red:#E8492E;--onred:#121210;--panel:#1A1917}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.lbl{font:700 11px/1.4 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
+h1,h2,h3{font-family:"Instrument Serif",serif;font-weight:400;margin:0;line-height:.95;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:stretch;gap:0;height:52px}
+.top .brand{display:flex;align-items:center;padding-right:18px;border-right:1px solid var(--rule)}
+.top nav{display:flex;margin-left:auto;overflow-x:auto}
+.top nav a{display:flex;align-items:center;padding:0 16px;text-decoration:none;border-left:1px solid var(--rule)}
+.top nav a:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:700px){.top nav a{padding:0 10px}.top .brand{padding-right:10px}}@media(max-width:520px){.top .brand{display:none}.top nav{margin-left:0}}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand lbl">Chorder</div>
+  <nav class="lbl">
+    <a href="#install">Install</a><a href="#update">Update</a><a href="#guide">Guide</a><a href="#styles">Styles</a><a href="#ideas">Ideas</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{border-bottom:1px solid var(--rule)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0}
+.hero .l{padding:48px 32px 40px 0;border-right:1px solid var(--rule);display:flex;flex-direction:column}
+.hero h1{font-size:clamp(72px,11vw,150px);line-height:.82;letter-spacing:-.045em}
+.hero .lede{font-size:21px;line-height:1.45;margin:28px 0 0;max-width:30ch}
+.hero .facts{margin-top:auto;padding-top:36px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
+.hero .facts dt{color:var(--dim)}
+.hero .facts dd{margin:0}
+.hero .r{padding:40px 0 40px 32px;display:flex;flex-direction:column;gap:12px}
+.screen{border:1px solid var(--rule);background:#000;line-height:0;image-rendering:auto}
+.screen img{width:100%;height:auto;display:block}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.strip img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .l{border-right:0;border-bottom:1px solid var(--rule);padding:32px 0}.hero .r{padding:24px 0}}
+</style>
+<section class="hero"><div class="wrap">
+  <div class="l">
+    <h1>Chorder</h1>
+    <p class="lede">A chord machine for the Freenove 4-inch ESP32-S3 screen. It listens to what you play, suggests what comes next, and sends it to your gear over USB and Bluetooth MIDI.</p>
+    <dl class="facts lbl">
+      <dt>Firmware</dt><dd>v4.1 · 20 Dec 2026</dd>
+      <dt>Board</dt><dd>Freenove FNK0104S</dd>
+      <dt>Styles</dt><dd>24, each with its own screen</dd>
+      <dt>Install</dt><dd>Chrome or Edge, desktop</dd>
+    </dl>
+  </div>
+  <div class="r">
+    <div class="screen"><img src="shots/paper.png" width="480" height="320" alt="Chorder's Paper look: a large serif C chord on the left, eight suggested chords in a ruled grid on the right"></div>
+    <div class="strip">
+      <img src="shots/jazz.png" width="480" height="320" alt="Jazz style screen">
+      <img src="shots/hijaz.png" width="480" height="320" alt="Hijaz style screen">
+      <img src="shots/80s_terminal.png" width="480" height="320" alt="80s Terminal style screen">
+      <img src="shots/house.png" width="480" height="320" alt="House style screen">
+    </div>
+    <div class="lbl" style="color:var(--dim)">Real captures from the device, not mock-ups</div>
+  </div>
+</div></section>
+
+<style>
+.sec{border-bottom:1px solid var(--rule)}
+.sec .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.sec .side{padding:44px 28px 44px 0;border-right:1px solid var(--rule)}
+.sec .side .stick{position:sticky;top:84px}
+.sec .side h2{font-size:clamp(48px,6vw,80px)}
+.sec .side p{color:var(--dim);margin:16px 0 0;max-width:34ch}
+.sec .main{padding:44px 0 44px 32px}
+@media(max-width:860px){.sec .wrap{grid-template-columns:minmax(0,1fr)}.sec .side{border-right:0;padding:32px 0 8px}.sec .main{padding:16px 0 36px}}
+.need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);margin-bottom:28px}
+.need div{padding:14px 16px;border-right:1px solid var(--rule)}
+.need div:last-child{border-right:0}
+.need b{display:block;font:400 26px/1.05 "Instrument Serif",serif;margin-top:6px}
+.need span{display:block;font-size:14px;color:var(--dim);margin-top:4px}
+@media(max-width:640px){.need{grid-template-columns:minmax(0,1fr)}.need div{border-right:0;border-bottom:1px solid var(--rule)}.need div:last-child{border-bottom:0}}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);border-top:1px solid var(--rule);padding:18px 0}
+ol.steps>li::before{content:counter(s);font:400 40px/1 "Instrument Serif",serif}
+ol.steps>li:last-child{border-bottom:1px solid var(--rule)}
+ol.steps h3{font:600 18px/1.3 "DM Sans",sans-serif;letter-spacing:0;margin:4px 0 4px}
+ol.steps p{margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:var(--red);color:var(--onred);border:0;font:700 13px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:0}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.note{border-left:3px solid var(--red);padding:2px 0 2px 14px;margin:14px 0 0;font-size:15px}
+.warn{display:none;border:1px solid var(--red);padding:12px 14px;margin:12px 0 0;font-size:15px}
+esp-web-install-button:not(:defined) [slot=unsupported],esp-web-install-button:not(:defined) [slot=not-allowed]{display:none}
+kbd{font:600 13px "JetBrains Mono",monospace;border:1px solid var(--rule);padding:1px 6px;white-space:nowrap}
+</style>
+<section class="sec" id="install"><div class="wrap">
+  <div class="side"><div class="stick">
+    <h2>First install</h2>
+    <p>Once, from this page. About five minutes. After that, every update goes in through the SD card.</p>
+  </div></div>
+  <div class="main">
+    <div class="need">
+      <div><span class="lbl">Browser</span><b>Chrome or Edge</b><span>On a Mac or PC. Safari, Firefox and phones can't talk to USB devices.</span></div>
+      <div><span class="lbl">Cable</span><b>USB-C data cable</b><span>A charge-only cable won't show the board at all.</span></div>
+      <div><span class="lbl">Card</span><b>microSD, FAT32</b><span>Up to 32 GB works best. It holds the fonts and future updates.</span></div>
+    </div>
+    <ol class="steps">
+      <li><div><h3>Put the board in install mode</h3><p>Unplug it. Hold the <kbd>BOOT</kbd> button, plug the USB-C cable into your computer, then let go. The screen stays dark; that's expected.</p></div></li>
+      <li><div><h3>Install Chorder</h3><p>Click the button, pick the port that appears (often "USB JTAG/serial debug unit" or "ESP32-S3"), and choose to erase the device when asked.</p>
+        <div style="margin-top:14px">
+          <esp-web-install-button manifest="firmware/manifest.json">
+            <button class="btn" slot="activate">Install Chorder v4.1</button>
+            <span slot="unsupported"><span class="warn" style="display:block">This browser can't install firmware. Open this page in Chrome or Edge on a computer.</span></span>
+            <span slot="not-allowed"><span class="warn" style="display:block">This page has to be opened over https to install. Use the link plorpenorch.github.io/chorder.</span></span>
+          </esp-web-install-button>
+        </div>
+        <p class="note">It takes about a minute. If the port never shows up, repeat step 1, or try another cable.</p></div></li>
+      <li><div><h3>Restart it</h3><p>When it says the install is done, unplug the board and plug it back in without touching any button. Chorder starts with plain fonts until the card is set up.</p></div></li>
+      <li><div><h3>Set up the SD card</h3><p>Put the microSD card in the board's slot. With Chorder plugged in, the card shows up on your computer as a USB drive. Unzip the SD file, copy its <b>fonts</b> folder onto the drive, eject the drive, then unplug and replug Chorder.</p>
+        <p style="margin-top:14px"><a class="btn ghost" href="firmware/Chorder-SD-card.zip" download>Download SD card files · 2.2 MB</a></p></div></li>
+      <li><div><h3>Check it</h3><p>Open <b>SET</b>, go to page 4. Firmware should read v4.1, and the style screens should now show their own fonts.</p></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<style>
+.vt{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
+.vt th,.vt td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--rule);vertical-align:top}
+.vt th{font:700 11px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.vt td:first-child{font:400 24px/1 "Instrument Serif",serif;white-space:nowrap}
+.vt td:nth-child(2){white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:13px}
+</style>
+<section class="sec" id="update"><div class="wrap">
+  <div class="side"><div class="stick">
+    <h2>Updates</h2>
+    <p>No cable tricks, no install mode. Your settings, sequence and linked devices are kept.</p>
+  </div></div>
+  <div class="main">
+    <ol class="steps">
+      <li><div><h3>Download the new firmware</h3><p><a class="btn" href="firmware/chorder.bin" download>Download chorder.bin · v4.1</a></p></div></li>
+      <li><div><h3>Copy it onto the card</h3><p>Plug Chorder into your computer. Drag <b>chorder.bin</b> onto the drive that appears, straight into the top level, not a folder. If an update also needs new fonts, the notes below will say so.</p></div></li>
+      <li><div><h3>Eject, then install</h3><p>Eject the drive on your computer first. On Chorder, open <b>SET</b>, page 3, and tap <kbd>+</kbd> next to <b>Update from SD</b>. Unplugging and replugging does the same thing. It installs, renames the file to <span class="mono">chorder.done</span> and restarts.</p></div></li>
+    </ol>
+    <table class="vt">
+      <thead><tr><th>Version</th><th>Date</th><th>What changed</th></tr></thead>
+      <tbody>
+        <tr><td>v4.1</td><td>2026-12-20</td><td>24 styles, each with its own screen design and its own harmony. Microtonal tuning for maqam styles. Each board gets its own Bluetooth name. Follows your gear's start, stop and tempo, and remembers the last tempo when it stops.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<style>
+.guide .main h3{font-size:40px;margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--rule)}
+.guide .main h3:first-child{margin-top:0}
+.guide .main p{margin:0 0 12px;max-width:68ch}
+.guide .toc{display:flex;flex-direction:column;margin-top:24px;border-top:1px solid var(--rule)}
+.guide .toc a{padding:9px 0;border-bottom:1px solid var(--soft);text-decoration:none}
+.guide .toc a:hover{color:var(--red)}
+dl.kv{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);margin:6px 0 16px;border-top:1px solid var(--soft)}
+dl.kv dt,dl.kv dd{padding:9px 12px 9px 0;border-bottom:1px solid var(--soft);margin:0}
+dl.kv dt{font-weight:600}
+@media(max-width:600px){dl.kv{grid-template-columns:minmax(0,1fr)}dl.kv dt{border-bottom:0;padding-bottom:0}}
+.tune{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 16px}
+.tune td,.tune th{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.tune th{font:700 11px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+</style>
+<section class="sec guide" id="guide"><div class="wrap">
+  <div class="side"><div class="stick">
+    <h2>How it works</h2>
+    <nav class="toc lbl">
+      <a href="#g-play">Playing</a><a href="#g-styles">Styles and looks</a><a href="#g-seq">Loops and the sequencer</a>
+      <a href="#g-link">Connecting gear</a><a href="#g-clock">Tempo and transport</a><a href="#g-micro">Microtones</a>
+      <a href="#g-set">Settings</a><a href="#g-fix">When something's off</a>
+    </nav>
+  </div></div>
+  <div class="main">
+    <h3 id="g-play">Playing</h3>
+    <p>The big chord is what's playing now. The eight smaller ones are Chorder's guesses for what comes next, best first, based on the key it hears, the style you picked and the last few chords. Tap one to play it.</p>
+    <dl class="kv">
+      <dt>Glide</dt><dd>Keep your finger down and slide across chords. Each one plays as you reach it, and they all land in your history.</dd>
+      <dt>Variations</dt><dd>Press and hold a chord for half a second. Six versions of it appear (7th, 9th, sus and so on); slide to one and let go.</dd>
+      <dt>Play it again</dt><dd>Tap the big chord to replay it. Tap any chip in the path row to replay an earlier chord.</dd>
+      <dt>Capture</dt><dd>Turns your last chords (up to eight) into a loop and starts it. Stop ends whatever is sounding: a held chord, an arpeggio or the loop.</dd>
+      <dt>Your own keyboard</dt><dd>Plug in a MIDI keyboard or route one in. Chorder names the chord you hold and suggests from there.</dd>
+      <dt>Block, strum, arp</dt><dd>Set in SET, page 2. Arpeggios lock to your gear's clock when it's running and keep the last tempo when it stops.</dd>
+    </dl>
+
+    <h3 id="g-styles">Styles and looks</h3>
+    <p>A style changes the harmony: which chords Chorder suggests and how it moves between them. Jazz leans on ii–V–I and 13ths, Flamenco on the Am–G–F–E cadence, House on minor-9 loops. Picking a style also sets a fitting voicing, play mode and tempo.</p>
+    <p><b>Look</b> (SET, page 3) changes only the screen. "Match style" gives every style its own design. Choose Studio, Neon, Wheel, Paper, Console or Chart to keep one look for everything.</p>
+
+    <h3 id="g-seq">Loops and the sequencer</h3>
+    <p>SEQ holds eight chord slots. Tap REC, then play chords to fill the slots in order; tap a slot to choose where the next one goes. PLAY loops them. BEATS sets how long each chord lasts. With external clock, the loop starts with your gear's play button and stops with its stop button.</p>
+
+    <h3 id="g-link">Connecting gear</h3>
+    <dl class="kv">
+      <dt>USB to a computer</dt><dd>Chorder shows up as a MIDI device named Chorder, plus a drive for the SD card. Works with GarageBand, Ableton, Logic and other apps.</dd>
+      <dt>USB to a synth</dt><dd>Some gear (the OP-XY, for one) acts as the host. Plug Chorder in and it just works.</dd>
+      <dt>USB host mode</dt><dd>For synths that need power and a host from Chorder. In LINK, tap the USB button twice within three seconds; Chorder restarts as a host. A powered USB hub lets you connect several.</dd>
+      <dt>Bluetooth</dt><dd>LINK, then SCAN. Tap a found device to link; up to two at once, and Chorder reconnects to saved ones on its own when AUTO is on. Computers and phones can also connect to Chorder directly; look for <span class="mono">Chorder-XXXX</span>, where the code is unique to each board.</dd>
+      <dt>Channels</dt><dd>Each device row has a CH box. Tap it to send that device a different MIDI channel. A star means it uses the main channel from SET.</dd>
+      <dt>MIDI thru</dt><dd>When on, everything coming in from one device goes out to all the others, clock included.</dd>
+    </dl>
+
+    <h3 id="g-clock">Tempo and transport</h3>
+    <p>Your gear is in charge. Chorder never sends clock back. When a connected device sends MIDI clock, Chorder's arpeggios and loops follow it, its start button starts Chorder's loop from the top, and its stop button silences everything on Chorder. When the device stops, Chorder keeps the last tempo it heard, so chords you audition between takes stay in time.</p>
+    <p>The device has to send clock on that connection. On an OP-XY: <b>COM</b>, then <b>M1</b> (system), the <b>midi</b> page, and set <b>clock</b> to <b>out</b>. LINK shows "external" with the tempo when it's working. USB clock is steadier than Bluetooth for fast arpeggios.</p>
+
+    <h3 id="g-micro">Microtones</h3>
+    <p>Rast, Bayati and Saba are maqams with notes between the piano keys: a "half-flat" sits 50 cents below the natural note. Chorder marks these in the chord's notes as ½♭ and sends them in one of four ways. Set it per Bluetooth device with the TUNE box in LINK, and for USB in SET, page 4.</p>
+    <table class="tune">
+      <tr><th>Setting</th><th>What Chorder sends</th><th>Use it when</th></tr>
+      <tr><td>On device</td><td>Normal notes. You retune those notes on the synth itself.</td><td>The synth has user tunings. The OP-XY does: instrument settings, tuning, user tuning, then lower the listed notes 50 cents.</td></tr>
+      <tr><td>Bend 2ch</td><td>Half-flat notes go out one channel higher with a pitch bend.</td><td>The synth follows pitch bend. Put the same sound on both channels and set the bend range in SET to match the synth.</td></tr>
+      <tr><td>MPE</td><td>Every note gets its own channel and its own bend.</td><td>MPE synths and plug-ins.</td></tr>
+      <tr><td>Off</td><td>Rounds to the nearest key.</td><td>Gear that can't do any of the above.</td></tr>
+    </table>
+    <p>When you pick a maqam style, Chorder shows which notes to lower. SET, page 4 repeats it under "Half-flat notes". The Japanese and Hijaz styles fit ordinary tuning and need none of this.</p>
+
+    <h3 id="g-set">Settings</h3>
+    <dl class="kv">
+      <dt>Page 1</dt><dd>MIDI channel, octave, velocity, voicing (close, smooth, open, rootless, fifths), bass note, hold, key (auto or fixed).</dd>
+      <dt>Page 2</dt><dd>Play mode, strum speed, arpeggio pattern, rate, octaves and gate, clock (follow external or internal only).</dd>
+      <dt>Page 3</dt><dd>Style, look, brightness, MIDI thru, auto-link, touch calibration (+ to calibrate, − to reset), update from SD.</dd>
+      <dt>Page 4</dt><dd>Microtone tuning for USB, pitch-bend range, the current half-flat notes, this board's Bluetooth name and firmware version.</dd>
+    </dl>
+
+    <h3 id="g-fix">When something's off</h3>
+    <dl class="kv">
+      <dt>Fonts look plain</dt><dd>The card is missing, not FAT32, or the fonts folder isn't at the top level. A small "fonts missing on SD" note shows in the corner.</dd>
+      <dt>Taps land slightly off</dt><dd>SET, page 3, Touch, then <kbd>+</kbd>, and tap the four targets.</dd>
+      <dt>Gear doesn't follow Stop</dt><dd>It isn't sending clock and transport. Check its MIDI clock setting, and that LINK shows "external" while it plays.</dd>
+      <dt>Stuck notes</dt><dd>SET, then ALL NOTES OFF at the bottom of any page.</dd>
+      <dt>Update didn't take</dt><dd>The file must be named exactly <span class="mono">chorder.bin</span> and sit at the top of the card. Eject before tapping Update.</dd>
+    </dl>
+  </div>
+</div></section>
+
+<style>
+.sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.sheet figure{margin:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px}
+.sheet img{width:100%;height:auto;display:block}
+.sheet figcaption{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+.sheet figcaption b{font:400 22px/1 "Instrument Serif",serif}
+.sheet figcaption span{font-size:12px;color:var(--dim);text-align:right}
+@media(max-width:980px){.sheet{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stylesec .head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);padding:44px 0 24px}
+.stylesec .head h2{font-size:clamp(48px,6vw,80px)}
+.stylesec .head p{color:var(--dim);margin:0;align-self:end;max-width:56ch}
+@media(max-width:860px){.stylesec .head{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
+<section class="stylesec" id="styles" style="border-bottom:1px solid var(--rule)"><div class="wrap">
+  <div class="head"><h2>24 styles</h2><p>Each style brings its own chord vocabulary and its own screen. These are captures from the board, showing the play screen a few chords into a progression.</p></div>
+  <div class="sheet" id="sheet"></div>
+  <div style="height:44px"></div>
+</div></section>
+
+<style>
+.ideas .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0}
+.ideas .l{padding:56px 32px 56px 0;border-right:1px solid var(--rule)}
+.ideas h2{font-size:clamp(56px,8vw,112px);line-height:.85}
+.ideas .r{padding:56px 0 56px 32px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.ideas .r .btn{justify-content:space-between}
+@media(max-width:860px){.ideas .wrap{grid-template-columns:minmax(0,1fr)}.ideas .l{border-right:0;padding:40px 0 16px}.ideas .r{padding:16px 0 40px}}
+</style>
+<section class="ideas" id="ideas" style="border-bottom:1px solid var(--rule)"><div class="wrap">
+  <div class="l">
+    <h2>Got an idea for it?</h2>
+    <p style="font-size:19px;max-width:40ch;margin:22px 0 0">A new style, a look, a feature you missed mid-session, or something that broke. Every suggestion lands on one list we both read, and the good ones end up in the next update.</p>
+  </div>
+  <div class="r">
+    <a class="btn" href="https://github.com/Plorpenorch/chorder/issues/new?template=suggestion.yml">Suggest a feature <span>→</span></a>
+    <a class="btn ghost" href="https://github.com/Plorpenorch/chorder/issues/new?template=problem.yml">Report a problem <span>→</span></a>
+    <a class="btn ghost" href="https://github.com/Plorpenorch/chorder/issues">See all ideas <span>→</span></a>
+    <p class="lbl" style="color:var(--dim);margin:6px 0 0">Needs a free GitHub account</p>
+  </div>
+</div></section>
+
+<style>
+footer{padding:28px 0 40px;font-size:14px;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+</style>
+<footer><div class="wrap">
+  <span>Chorder runs on the Freenove FNK0104S (ESP32-S3 N16R8, 480×320 ST7796, FT6336 touch).</span>
+  <span>Fonts from Google Fonts, under the SIL Open Font License or Apache 2.0. Display driver: LovyanGFX.</span>
+</div></footer>
+
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<script>
+{
+  const styles = [
+    ["pop","Pop","Classic moves, bright print"],["synthwave","Synthwave","Minor lifts, VHS dashboard"],
+    ["80s_synth","80s Synth","Synth-pop on a hardware panel"],["80s_terminal","80s Terminal","Synth-pop on a green screen"],
+    ["80s_desktop","80s Desktop","Synth-pop, early GUI"],["chiptune","Chiptune","♭VI–♭VII–I, game menu"],
+    ["city_pop","City Pop","Royal road, poolside"],["house","House","Minor-9 stabs, channel strips"],
+    ["funk","Funk","Dominant 9 vamps"],["neo-soul","Neo-soul","9ths, 11ths, slides"],
+    ["gospel","Gospel","Passing diminished, 9sus lifts"],["jazz","Jazz","ii–V–I, 13ths"],
+    ["bossa_nova","Bossa Nova","m6 and 7♭9 turnarounds"],["blues","Blues","12-bar dominants"],
+    ["lo-fi","Lo-fi","Dusty 9ths and 13ths"],["ambient","Ambient","Suspended, slow"],
+    ["cinematic","Cinematic","Minor swells, sus cadences"],["dungeon","Dungeon","Modes, open fifths"],
+    ["flamenco","Flamenco","Phrygian, Am–G–F–E"],["japanese","Japanese","In-scale colours"],
+    ["hijaz","Hijaz","♭II to I, augmented 2nd"],["rast","Rast","E and B half-flat"],
+    ["bayati","Bayati","Half-flat 2nd"],["saba","Saba","Half-flat 2nd, low 4th"]
+  ];
+  const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("sheet").innerHTML = styles.map(([f,n,d]) =>
+    `<figure><img src="shots/${f}.png" width="480" height="320" loading="lazy" alt="${esc(n)} style screen"><figcaption><b>${esc(n)}</b><span>${esc(d)}</span></figcaption></figure>`).join("");
+}
+</script>
+</body>
+</html>

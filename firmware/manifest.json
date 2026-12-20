@@ -1,0 +1,12 @@
+{
+  "name": "Chorder",
+  "version": "4.1",
+  "home_assistant_domain": "",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [{ "path": "Chorder-full.bin", "offset": 0 }]
+    }
+  ]
+}

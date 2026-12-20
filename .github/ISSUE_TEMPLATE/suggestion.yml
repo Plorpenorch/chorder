@@ -1,0 +1,28 @@
+name: Suggestion
+description: Ask for a new feature, style, look or fix for Chorder
+title: "[Idea] "
+labels: ["suggestion"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should Chorder do?
+      description: Describe it the way you'd explain it to a friend in the studio.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: When would you use it?
+      description: The song, gear or moment where you missed it.
+  - type: input
+    id: gear
+    attributes:
+      label: Gear involved
+      placeholder: e.g. OP-XY over USB, FM-1 over Bluetooth, Ableton on a Mac
+  - type: input
+    id: version
+    attributes:
+      label: Firmware version
+      description: SET, page 4, Firmware
+      placeholder: v4.1
