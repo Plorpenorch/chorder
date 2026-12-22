@@ -61,21 +61,21 @@ h1,h2,h3{font-family:"Instrument Serif",serif;font-weight:400;margin:0;line-heig
     <h1>Chorder</h1>
     <p class="lede">A chord machine for the Freenove 4-inch ESP32-S3 screen. It listens to what you play, suggests what comes next, and sends it to your gear over USB and Bluetooth MIDI.</p>
     <dl class="facts lbl">
-      <dt>Firmware</dt><dd>v4.8 · 20 Dec 2026</dd>
+      <dt>Firmware</dt><dd>v4.9 · 21 Dec 2026</dd>
       <dt>Board</dt><dd>Freenove FNK0104S</dd>
       <dt>Styles</dt><dd>24, each with its own screen</dd>
       <dt>Install</dt><dd>Chrome or Edge, desktop</dd>
     </dl>
   </div>
   <div class="r">
-    <div class="screen"><img src="shots/paper.png" width="480" height="320" alt="Chorder's Paper look: a large serif C chord on the left, eight suggested chords in a ruled grid on the right"></div>
+    <div class="screen"><img src="shots/pop.png" width="480" height="320" alt="Chorder's play screen in the Pop style: the chord playing in the middle, three chords either side and four mood buttons along the bottom"></div>
     <div class="strip">
       <img src="shots/jazz.png" width="480" height="320" alt="Jazz style screen">
       <img src="shots/hijaz.png" width="480" height="320" alt="Hijaz style screen">
       <img src="shots/80s_terminal.png" width="480" height="320" alt="80s Terminal style screen">
       <img src="shots/house.png" width="480" height="320" alt="House style screen">
     </div>
-    <div class="lbl" style="color:var(--dim)">Real captures from the device, not mock-ups</div>
+    <div class="lbl" style="color:var(--dim)">Screens drawn by the firmware code</div>
   </div>
 </div></section>
 
@@ -126,7 +126,7 @@ kbd{font:600 13px "JetBrains Mono",monospace;border:1px solid var(--rule);paddin
       <li><div><h3>Install Chorder</h3><p>Click the button, pick the port that appears (often "USB JTAG/serial debug unit" or "ESP32-S3"), and choose to erase the device when asked.</p>
         <div style="margin-top:14px">
           <esp-web-install-button manifest="firmware/manifest.json">
-            <button class="btn" slot="activate">Install Chorder v4.8</button>
+            <button class="btn" slot="activate">Install Chorder v4.9</button>
             <span slot="unsupported"><span class="warn" style="display:block">This browser can't install firmware. Open this page in Chrome or Edge on a computer.</span></span>
             <span slot="not-allowed"><span class="warn" style="display:block">This page has to be opened over https to install. Use the link plorpenorch.github.io/chorder.</span></span>
           </esp-web-install-button>
@@ -135,7 +135,7 @@ kbd{font:600 13px "JetBrains Mono",monospace;border:1px solid var(--rule);paddin
       <li><div><h3>Restart it</h3><p>When it says the install is done, unplug the board and plug it back in without touching any button. Chorder starts with plain fonts until the card is set up.</p></div></li>
       <li><div><h3>Set up the SD card</h3><p>Put the microSD card in the board's slot. With Chorder plugged in, the card shows up on your computer as a USB drive. Unzip the SD file, copy its <b>fonts</b> folder onto the drive, eject the drive, then unplug and replug Chorder.</p>
         <p style="margin-top:14px"><a class="btn ghost" href="firmware/Chorder-SD-card.zip" download>Download SD card files · 2.2 MB</a></p></div></li>
-      <li><div><h3>Check it</h3><p>Open <b>SET</b>, go to page 8. Firmware should read v4.8, and the style screens should now show their own fonts.</p></div></li>
+      <li><div><h3>Check it</h3><p>Open <b>SET</b>, go to page 8. Firmware should read v4.9, and the style screens should now show their own fonts.</p></div></li>
     </ol>
   </div>
 </div></section>
@@ -156,13 +156,14 @@ kbd{font:600 13px "JetBrains Mono",monospace;border:1px solid var(--rule);paddin
     <p><b>Over WiFi (v4.5 and later).</b> Open <b>SET</b>, page 10 (page 8 before v4.8). Set up WiFi once with <kbd>+</kbd> on the WiFi row and follow the screen. Then tap <kbd>+</kbd> on <b>Update over WiFi</b> to check, and <kbd>+</kbd> again to install. Chorder downloads the new version from this site and restarts. If anything fails, it keeps the version it has.</p>
     <p><b>From the SD card</b> works on every version:</p>
     <ol class="steps">
-      <li><div><h3>Download the new firmware</h3><p><a class="btn" href="firmware/chorder.bin" download>Download chorder.bin · v4.8</a></p></div></li>
+      <li><div><h3>Download the new firmware</h3><p><a class="btn" href="firmware/chorder.bin" download>Download chorder.bin · v4.9</a></p></div></li>
       <li><div><h3>Copy it onto the card</h3><p>Plug Chorder into your computer. Drag <b>chorder.bin</b> onto the drive that appears, straight into the top level, not a folder. If an update also needs new fonts, the notes below will say so.</p></div></li>
       <li><div><h3>Eject, then install</h3><p>Eject the drive on your computer first. On Chorder, open <b>SET</b> and tap <kbd>+</kbd> next to <b>Update from SD</b>: page 8 on v4.8 and later, page 6 on v4.6 and v4.7, page 3 on older versions. Unplugging and replugging does the same thing. It installs, renames the file to <span class="mono">chorder.done</span> and restarts.</p></div></li>
     </ol>
     <table class="vt">
       <thead><tr><th>Version</th><th>Date</th><th>What changed</th></tr></thead>
       <tbody>
+        <tr><td>v4.9</td><td>2026-12-21</td><td>A new play screen for people who don't know theory: six chords that stay put, the best next ones highlighted, mood buttons (Lift, Sad, Dark, Dreamy) with undo, Lead me there, Surprise me and Finish it for me. Arpeggio changes land on the beat. Ambient is darker. No new SD card files needed.</td></tr>
         <tr><td>v4.8</td><td>2026-12-20</td><td>Passing chords: tap the big chord, then a suggestion, and a chord that leads into it plays; tap the one marked LAND to arrive. Double-tap the big chord for the Santanic chord, the worst possible fit. A borrowed chord is offered every 4th chord, and a NEW KEY chord when your playing leans toward another key. Suggestions can switch between Style, Diatonic, Functional, Related and Chromatic. Bass on the key root, bass boost and its own channel. A metronome, a 16-step user arpeggio (edited on the phone page), and auto-fill: Capture with nothing played writes eight chords. Feel: velocity from your keyboard, accents, an extra top note every 8th chord and strums copied from your playing. Chorder ignores its own notes echoed back.</td></tr>
         <tr><td>v4.7</td><td>2026-12-20</td><td>A startup sequence that flips Chorder's name through every look's typeface and lands on yours. Tap to skip.</td></tr>
         <tr><td>v4.6</td><td>2026-12-20</td><td>Settings rows are twice as tall and spread over eight pages, so taps land where you mean. Buttons on light screens have outlines. Tempo from Bluetooth gear stays steady even when pulses arrive late or go missing.</td></tr>
@@ -201,26 +202,25 @@ dl.kv dt{font-weight:600}
   </div></div>
   <div class="main">
     <h3 id="g-play">Playing</h3>
-    <p>The big chord is what's playing now. The eight smaller ones are Chorder's guesses for what comes next, best first, based on the key it hears, the style you picked and the last few chords. Tap one to play it.</p>
+    <p>You don't need to know any theory. The chord in the middle is what's playing. Around it are six chords that fit the key, and they stay in the same places so your hands learn them. The brighter ones are the best next move; the one marked YOU ARE HERE is the current chord.</p>
     <dl class="kv">
-      <dt>Glide</dt><dd>Keep your finger down and slide across chords. Each one plays as you reach it, and they all land in your history.</dd>
-      <dt>Variations</dt><dd>Press and hold a chord for half a second. Six versions of it appear (7th, 9th, sus and so on); slide to one and let go.</dd>
-      <dt>Play it again</dt><dd>Tap the big chord to replay it. Tap any chip in the path row to replay an earlier chord.</dd>
-      <dt>Capture</dt><dd>Turns your last chords (up to eight) into a loop and starts it. With fewer than two chords played it writes eight for you instead (AUTO-FILL); on SEQ, FILL does the same when the slots are empty. Stop ends whatever is sounding: a held chord, an arpeggio or the loop.</dd>
-      <dt>Your own keyboard</dt><dd>Plug in a MIDI keyboard or route one in. Chorder names the chord you hold and suggests from there.</dd>
-      <dt>Passing chord</dt><dd>Tap the big chord, then a suggestion within two seconds. A chord that leads into it plays instead, and the suggestion is marked LAND. Tap it to arrive. SET, page 3 picks the kind: V7, tritone sub or a diminished chord a half step below.</dd>
-      <dt>Santanic</dt><dd>Double-tap the big chord. Chorder plays the valid chord that fits worst, on purpose.</dd>
-      <dt>Borrowed and new key</dt><dd>Every fourth chord, one suggestion marked BORROWED comes from the parallel key. When your last chords lean toward another key, one marked NEW KEY leads there; play it and the key moves.</dd>
-      <dt>Suggestion groups</dt><dd>SET, page 3, Suggestions: Style (the style's own chords), Diatonic, Functional, Related or Chromatic.</dd>
-      <dt>Block, strum, arp</dt><dd>Set in SET, page 5. Arpeggios lock to your gear's clock when it's running and keep the last tempo when it stops.</dd>
+      <dt>Lift, Sad, Dark, Dreamy</dt><dd>The four buttons along the bottom change the mood of the six chords and of what you've played. Tap the same one again to undo. Sad turns into Happy when you're in a minor key.</dd>
+      <dt>Lead me there</dt><dd>Tap the middle chord, then pick where you want to go. Chorder plays a chord that leads into it. Tap the one marked TAP TO LAND to arrive.</dd>
+      <dt>Surprise me</dt><dd>One chord from outside the key. It lights up when you've played a few safe ones in a row.</dd>
+      <dt>Finish it for me</dt><dd>Keeps your last chords, fills them out to four and loops them. Stop loop ends it.</dd>
+      <dt>Stop</dt><dd>The square at the top silences a ringing chord.</dd>
+      <dt>More</dt><dd>Loop editor, Connections, Settings and Start over.</dd>
+      <dt>Your own keyboard</dt><dd>Plug in a MIDI keyboard or route one in. Chorder names the chord you hold and works from there.</dd>
+      <dt>Block, strum, arp</dt><dd>Set in SET, page 5. Arpeggios lock to your gear's clock when it's running. A new chord now joins on the next arpeggio step, so changes stay in time.</dd>
     </dl>
+    <p>The older screen, with eight suggestions, glide, press-and-hold variations, Santanic, borrowed and new-key chords, is still there: pick any look other than "Match style" in SET, page 7.</p>
 
     <h3 id="g-styles">Styles and looks</h3>
     <p>A style changes the harmony: which chords Chorder suggests and how it moves between them. Jazz leans on ii–V–I and 13ths, Flamenco on the Am–G–F–E cadence, House on minor-9 loops. Picking a style also sets a fitting voicing, play mode and tempo.</p>
-    <p><b>Look</b> (SET, page 7) changes only the screen. "Match style" gives every style its own design. Choose Studio, Neon, Wheel, Paper, Console or Chart to keep one look for everything.</p>
+    <p><b>Look</b> (SET, page 7) changes only the screen. "Match style" gives every style its own design on the new play screen. Choose Studio, Neon, Wheel, Paper, Console or Chart to keep one look for everything.</p>
 
     <h3 id="g-seq">Loops and the sequencer</h3>
-    <p>SEQ holds eight chord slots. Tap REC, then play chords to fill the slots in order; tap a slot to choose where the next one goes. PLAY loops them, and CAPTURE on the play screen does the same with your last chords in one tap. Your gear's play button never starts the loop; you start it. Once it's running it stays in time with your gear's clock, and your gear's stop button stops it.</p>
+    <p>SEQ holds eight chord slots. Tap REC, then play chords to fill the slots in order; tap a slot to choose where the next one goes. PLAY loops them, and Finish it for me on the play screen does the same with your last chords in one tap. Your gear's play button never starts the loop; you start it. Once it's running it stays in time with your gear's clock, and your gear's stop button stops it.</p>
     <p>Loops play in the style's own feel. Chorder keeps your chords in your order and decides how long each one lasts and how it's played: one bar each in Pop, quick two-beat ii–V moves and a longer home chord in Jazz and Bossa, two-bar vamps in House and Funk, long washes in Ambient and Cinematic. Then it adds the rhythm: off-beat stabs in House, 16th chops in Funk, a swung shuffle in Blues and Lo-fi, the comping pattern in Bossa, Gospel and Jazz, and arpeggios in Synthwave and Chiptune. In Neo-soul, Lo-fi and City Pop the next chord lands a little early, the way players push it. The loop always rounds out to 4, 8 or 16 bars so it lines up with your gear's patterns.</p>
     <p>Blues is the one style that rearranges: if your chords are its three main ones, Chorder fits them into the 12-bar form and says so. Want plain, even timing instead? Tap the BEATS button on SEQ to pick 1, 2, 4 or 8 beats per chord; STYLE TIME goes back to the style's feel. Playing live by tapping chords is never changed.</p>
 
@@ -294,7 +294,7 @@ dl.kv dt{font-weight:600}
 @media(max-width:860px){.stylesec .head{grid-template-columns:minmax(0,1fr);gap:12px}}
 </style>
 <section class="stylesec" id="styles" style="border-bottom:1px solid var(--rule)"><div class="wrap">
-  <div class="head"><h2>24 styles</h2><p>Each style brings its own chord vocabulary and its own screen. These are captures from the board, showing the play screen a few chords into a progression.</p></div>
+  <div class="head"><h2>24 styles</h2><p>Each style brings its own chord vocabulary and its own screen. These are drawn by the firmware's own screen code, a few chords into a progression.</p></div>
   <div class="sheet" id="sheet"></div>
   <div style="height:44px"></div>
 </div></section>
