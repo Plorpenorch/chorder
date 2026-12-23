@@ -1,6 +1,6 @@
 {
   "name": "Chorder",
-  "version": "5.3",
+  "version": "5.4",
   "home_assistant_domain": "",
   "new_install_prompt_erase": true,
   "builds": [
